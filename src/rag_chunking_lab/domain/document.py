@@ -146,14 +146,82 @@ class CanonicalDocument(BaseModel):
         return value
 
 
+class ExtractedBlock(BaseModel):
+    """Bloc réellement extrait d'un format natif, avec sa nature et sa page.
+
+    La provenance canonique n'est pas portée par le bloc lui-même : elle est
+    décrite par les plages alignées du document (voir ``AlignedRange``). Un bloc
+    dont le texte n'a pas pu être aligné ne compte pas comme preuve couverte.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    index: int
+    kind: str
+    text: str
+    level: int | None = None
+    page: int | None = None
+    cell: str | None = None
+
+
+class AlignedRange(BaseModel):
+    """Correspondance exacte entre une plage extraite et une plage canonique.
+
+    ``extracted_start:extracted_end`` désigne des positions dans le texte
+    extrait ; ``canonical_start:canonical_end`` les positions correspondantes
+    dans le texte canonique. Bornes semi-ouvertes en points de code.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    extracted_start: int = Field(ge=0)
+    extracted_end: int = Field(ge=0)
+    canonical_start: int = Field(ge=0)
+    canonical_end: int = Field(ge=0)
+
+    @field_validator("extracted_end")
+    @classmethod
+    def _extracted_end_after_start(cls, value: int, info: ValidationInfo) -> int:
+        if value < info.data.get("extracted_start", 0):
+            raise ValueError("extracted_end doit être >= extracted_start.")
+        return value
+
+    @field_validator("canonical_end")
+    @classmethod
+    def _canonical_end_after_start(cls, value: int, info: ValidationInfo) -> int:
+        if value < info.data.get("canonical_start", 0):
+            raise ValueError("canonical_end doit être >= canonical_start.")
+        return value
+
+
 class ExtractedDocument(BaseModel):
-    """Blocs réellement extraits et leur mapping vers les spans canoniques."""
+    """Texte réellement extrait et son alignement vers les spans canoniques.
+
+    ``text`` est le texte extrait normalisé NFC/LF (ce qui est réellement
+    indexé). ``aligned_ranges`` couvre les sous-chaînes exactes reconnues dans
+    le canonique ; ``source_spans`` en est l'union par document/version. Les
+    portions du canonique non restituées par l'extraction sont signalées dans
+    ``alignment_errors`` et ne comptent pas comme preuve couverte.
+    """
 
     model_config = ConfigDict(frozen=True)
 
     document_id: str
     version: str
-    blocks: tuple[CanonicalBlock, ...] = ()
+    text: str = ""
+    blocks: tuple[ExtractedBlock, ...] = ()
+    aligned_ranges: tuple[AlignedRange, ...] = ()
     source_spans: tuple[SourceSpan, ...] = ()
     alignment_errors: tuple[str, ...] = ()
     effective_acl: frozenset[str] = Field(default_factory=frozenset)
+
+    @field_validator("text")
+    @classmethod
+    def _text_is_nfc_lf(cls, value: str) -> str:
+        import unicodedata
+
+        if value != unicodedata.normalize("NFC", value):
+            raise ValueError("Le texte extrait doit être normalisé NFC.")
+        if "\r\n" in value or "\r" in value:
+            raise ValueError("Le texte extrait doit utiliser des fins de ligne LF.")
+        return value

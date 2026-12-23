@@ -1176,6 +1176,28 @@ wheels = [
 ]
 
 [[package]]
+name = "rag-chunking-lab"
+version = "0.1.0"
+source = { editable = "../" }
+dependencies = [
+    { name = "numpy" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "numpy", specifier = "==2.5.5" },
+    { name = "pydantic", specifier = ">=2.7,<3" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[[package]]
 name = "rag-chunking-lab-experiments"
 version = "0.1.0"
 source = { virtual = "." }
@@ -1185,6 +1207,7 @@ dependencies = [
     { name = "openpyxl" },
     { name = "python-docx" },
     { name = "qdrant-client" },
+    { name = "rag-chunking-lab" },
     { name = "reportlab" },
     { name = "sentence-transformers" },
     { name = "tokenizers" },
@@ -1202,6 +1225,7 @@ requires-dist = [
     { name = "openpyxl", specifier = "==3.1.5" },
     { name = "python-docx", specifier = "==1.2.0" },
     { name = "qdrant-client", specifier = "==1.21.0" },
+    { name = "rag-chunking-lab", editable = "../" },
     { name = "reportlab", specifier = ">=4.0" },
     { name = "sentence-transformers", specifier = ">=4.0.0" },
     { name = "tokenizers", specifier = "==0.22.2" },

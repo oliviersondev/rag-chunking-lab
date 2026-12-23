@@ -56,4 +56,31 @@
 - `uv run --project experiments --locked python corpus/generation/validate.py` : corpus pilote valide.
 - Extraction Docling vérifiée sur DOCX, XLSX, HTML, Markdown, PDF (accents et structure conservés) ; JSON non parsé nativement (adaptateur M2).
 
-**Reprise (M2) :** T09 adaptateurs Docling/parseurs et alignement, T10 couverture extractible, T11 C01, T12 BGE-M3 dense, T13 NumPy/Qdrant exact, T14 runner. Ne pas lancer P1 avant M3.
+## M2 — Extraction et baseline P0
+
+- **T09 — Terminé.** Extraction dans `src/rag_chunking_lab/extraction/` : protocoles `RawExtractor`/`RawExtraction`, alignement exact (`align_to_canonical`, `difflib` sans `autojunk`), construction d'`ExtractedDocument` (texte NFC/LF + plages alignées + spans + erreurs) et construction du `char_map`. Adaptateurs réels dans `experiments/adapters.py` : `DoclingExtractor` (PDF/DOCX/XLSX/HTML/Markdown, blocs typés) et `JsonExtractor` dédié (adaptateur JSON, fallback texte pour le pilote). Proposition : `feat: extraction Docling/JSON et alignement canonique (T09)`.
+- **T10 — Terminé.** `extraction/coverage.py` : plafond de couverture extractible par preuve et par question, pertes conservées (aucun retrait de question). Sur le pilote : **16/17 preuves (94 %)**, seule perte `PILOT-JUR-003` (PDF, « clause 9.2 » cassée par l'aplatissement des lignes). Proposition : `feat: couverture extractible des preuves (T10)`.
+- **T11 — Terminé.** `chunking/fixed.py` (C01, fenêtres de tokens, overlap optionnel, frontières d'accès respectées, aucune troncature silencieuse). Tests : accents/Unicode, texte vide, bloc long, budget dépassé refusé, frontière ACL. Proposition : `feat: chunker C01 fenêtres fixes (T11)`.
+- **T12 — Terminé.** `experiments/adapters.py` : `RealTokenizer` (XLMRoberta de BGE-M3, tokens spéciaux inclus) et `Bge3Embedder` (dimension 1024, normalisation L2, cache disque par hash texte/révision/mode). Validation forme et finitude dans le runner. Poids chargés depuis `.cache/`, sans réseau. Proposition : `feat: embeddings BGE-M3 et tokenizer réel (T12)`.
+- **T13 — Terminé.** `indexing/exact.py` : oracle NumPy (cosinus, filtre ACL avant top-K, égalités départagées par `business_id`). `experiments/adapters.py` : `QdrantExactIndex` (exact, filtre avant top-K, départage déterministe). Parité vérifiée sur le pilote (`experiments/check_parity.py`) : **38 comparaisons (19 requêtes × 2 profils) identiques, tolérance 1e-5**. Proposition : `feat: index exact NumPy/Qdrant et retrieval ACL (T13)`.
+- **T14 — Terminé.** `runner.py` (`run_baseline`, adaptateurs injectés, écriture atomique) + `experiments/run_p0.py`. Exécution bout en bout réussie : `results/p0-pilot-…/` contient `manifest.json`, `chunks.jsonl`, `retrieval.jsonl`, `coverage.json`, `timings.json`. 6 chunks (un par document, tous < 512 tokens), dimension 1024, top-1 correct pour les 17 questions répondables, aucune fuite ACL. Proposition : `feat: runner de baseline P0 (T14)`.
+
+### Décisions actées (M2)
+
+- **`numpy==2.5.5` ajouté au package principal** : l'oracle exact est du métier pur (ADR-001), testable sans réseau ni modèle. Le lockfile principal gagne uniquement numpy.
+- **`experiments/` dépend du package principal** (`rag-chunking-lab` en chemin éditable) : les adaptateurs lourds réutilisent modèles de domaine et runner, sans dupliquer la logique.
+- **`ExtractedDocument` redéfini** : texte extrait NFC/LF + `aligned_ranges` + `source_spans` + `blocks` typés + `alignment_errors`. L'ancien champ restait inutilisé depuis M1.
+- **Alignement exact par caractères (`difflib`)** : seule une sous-chaîne strictement identique est alignée ; le texte non restitué (delete/replace) est signalé et réduit le plafond de couverture. Les écarts de serialisation (paddings XLSX, niveaux de titres DOCX) deviennent des insertions sans provenance, pas des suppressions de preuve.
+- **`candidate_depth=10`** comme profondeur de retrieval enregistrée (le découpage K=3/5/10 sera fait en M3). `lab_all` par défaut.
+
+### Vérifications M2
+
+- `ruff check .`, `ruff format --check src tests scripts experiments`, `mypy` : succès.
+- `uv run --locked pytest -m "not model"` : **50 tests verts** (alignement, couverture, C01, oracle, runner).
+- `uv run --project experiments --locked python experiments/extract_pilot.py` : 6 documents extraits, couverture 94 % (perte PDF signalée).
+- `uv run --project experiments --locked python experiments/run_p0.py` : baseline P0 bout en bout, artefacts dans `results/p0-pilot-…/`.
+- `docker compose up -d` puis `uv run --project experiments --locked python experiments/check_parity.py` puis `docker compose down` : **38 comparaisons NumPy ↔ Qdrant identiques** (tolérance 1e-5).
+
+**Constat (à traiter avant le gel M5) :** la sérialisation canonique du pilote (écrite « à la main ») ne coïncide pas avec la sortie Docling pour les tableaux (padding de cellules) et les PDF (aplatissement des lignes). L'alignement exact gère le padding, mais le PDF perd « clause 9.2 ». La spécification `corpus-specification.md` §7 prévoit une sérialisation canonique « extractible » ; aligner le canonique sur la sortie de l'extracteur (ou fiabiliser la génération PDF) sera décidé avant M5, via ADR le cas échéant.
+
+**Reprise (M3) :** T15 union d'intervalles/ensembles alternatifs, T16 métriques Precision@K/Recall@K/MRR@K/Hit@K/CER/redondance, T17 restitution à budgets 1024/2048/4096, T18 calibration d'abstention, T19 résultats et agrégats contrôlés à la main. Ne pas lancer P1 (M6) avant M3.

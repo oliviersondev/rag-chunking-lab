@@ -19,8 +19,10 @@ from rag_chunking_lab.domain.acl import (
 )
 from rag_chunking_lab.domain.chunk import Chunk, ChunkConfig
 from rag_chunking_lab.domain.document import (
+    AlignedRange,
     CanonicalBlock,
     CanonicalDocument,
+    ExtractedBlock,
     ExtractedDocument,
     ManifestEntry,
     SourceSpan,
@@ -34,6 +36,7 @@ from rag_chunking_lab.domain.retrieval import Context, Hit
 
 __all__ = [
     "AccessContext",
+    "AlignedRange",
     "CanonicalBlock",
     "CanonicalDocument",
     "Chunk",
@@ -41,6 +44,7 @@ __all__ = [
     "Classification",
     "Context",
     "Evidence",
+    "ExtractedBlock",
     "ExtractedDocument",
     "Hit",
     "ManifestEntry",

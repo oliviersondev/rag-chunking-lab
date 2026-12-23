@@ -2,7 +2,7 @@
 
 Version : 0.1 — 23 décembre 2026
 
-Statut : M0 vérifié de bout en bout (pile expérimentale incluse). Voir [le suivi](progress.md).
+Statut : M0, M1 et M2 vérifiés de bout en bout (baseline P0 exécutable, pile expérimentale incluse). Voir [le suivi](progress.md).
 
 ## 1. Mission confiée à l'agent de développement
 
@@ -142,12 +142,12 @@ IDs de chunks : hash stable de la version de schéma, document/version, configur
 
 ### M2 — Extraction et baseline P0
 
-- [ ] T09 Adapter Docling et les parseurs nécessaires ; conserver titres, tableaux, code, pages/cellules. Normaliser NFC/LF et tracer l'alignement.
-- [ ] T10 Mesurer la couverture extractible des preuves ; enregistrer les pertes sans retirer les questions.
-- [ ] T11 Implémenter C01 (fenêtres fixes de tokens, 512 sans overlap) avec mapping exact ; tester accents, Unicode, texte vide, bloc long et frontières ACL.
-- [ ] T12 Implémenter BGE-M3 dense, batching, cache par hash texte/modèle/config, vérification des dimensions et valeurs finies.
-- [ ] T13 Implémenter NumPy exact (cosinus, filtre avant top-K, ordre stable) puis Qdrant exact ; vérifier la parité sur fixtures et pilote, avec tolérance numérique documentée et traitement explicite des égalités au rang K.
-- [ ] T14 Implémenter le runner et exporter chunks, hits, timings, manifestes. Tester une exécution de bout en bout.
+- [x] T09 Adapter Docling et les parseurs nécessaires ; conserver titres, tableaux, code, pages/cellules. Normaliser NFC/LF et tracer l'alignement.
+- [x] T10 Mesurer la couverture extractible des preuves ; enregistrer les pertes sans retirer les questions.
+- [x] T11 Implémenter C01 (fenêtres fixes de tokens, 512 sans overlap) avec mapping exact ; tester accents, Unicode, texte vide, bloc long et frontières ACL.
+- [x] T12 Implémenter BGE-M3 dense, batching, cache par hash texte/modèle/config, vérification des dimensions et valeurs finies.
+- [x] T13 Implémenter NumPy exact (cosinus, filtre avant top-K, ordre stable) puis Qdrant exact ; vérifier la parité sur fixtures et pilote, avec tolérance numérique documentée et traitement explicite des égalités au rang K.
+- [x] T14 Implémenter le runner et exporter chunks, hits, timings, manifestes. Tester une exécution de bout en bout.
 
 **Sortie :** baseline exécutable localement, provenance traçable, aucune fuite ACL. Ne pas lancer P1 avant M3.
 

@@ -54,3 +54,21 @@ uv run --project experiments --locked python corpus/generation/validate.py
 Les artefacts versionnés sont `corpus/{raw,canonical,manifest.jsonl,facts.jsonl}`
 et `datasets/pilot.jsonl`. Le pilote est réservé au développement ; il ne
 constitue pas un benchmark représentatif.
+
+## Baseline P0 (M2)
+
+L'extraction, l'alignement, le chunking (C01, 512 tokens), les embeddings
+BGE-M3 et la recherche exacte NumPy s'exécutent dans l'environnement
+`experiments/` (qui dépend désormais du package principal). Les poids du
+modèle doivent être approvisionnés localement sous `.cache/` (voir M0).
+
+```bash
+# Extraction + alignement + couverture extractible des preuves
+uv run --project experiments --locked python experiments/extract_pilot.py
+# Baseline P0 de bout en bout (artefacts dans results/p0-pilot-…/)
+uv run --project experiments --locked python experiments/run_p0.py
+```
+
+Les fonctions métier pures (`extraction`, `chunking`, `indexing`, `runner`)
+restent testées hors modèle dans la suite unitaire du package principal
+(`pytest -m "not model"`).
