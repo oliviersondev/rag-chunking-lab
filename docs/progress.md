@@ -5,7 +5,12 @@
 - **T01 — Terminé.** Les quatre documents de cadrage et `AGENTS.md` sont présents ; ce journal ouvre le suivi. Proposition : `docs: intégrer le cadrage et le suivi du laboratoire`.
 - **T02 — Terminé.** Package `src/rag_chunking_lab`, `uv.lock`, workflow GitHub Actions et test d’installation sans modèle ni service. Proposition : `build: initialiser le package et la CI légère`.
 - **T03 — Terminé.** Matériel relevé, pile expérimentale vérifiée, versions et licences consignées dans [ADR-001](adr/001-stack-et-oracle-exact.md). Sondes tokenizer, Docling (HTML + PDF sans OCR), embeddings BGE-M3 et serveur Qdrant réussies. Proposition : `test: valider la faisabilité M0`.
-- **T04 — Terminé.** ADR-001 à jour ; lot de 3 phrases chronométré en inférence CPU. Proposition : `docs: consigner les décisions de faisabilité`. **M0 prêt pour validation, M1 non démarré.**
+- **T04 — Terminé.** ADR-001 à jour ; lot de 3 phrases chronométré en inférence CPU. Proposition : `docs: consigner les décisions de faisabilité`. **M0 validé ; M1 non démarré.**
+
+### Décisions actées
+
+- **M0 validé** (go). Chargeur d'embeddings **`sentence-transformers`** confirmé (ADR-001), révision BGE-M3 `5617a9…` inchangée.
+- **ADR-002** — arbitrage de l'exemple RH : option A, la preuve pointe `RH-002` v2 (voir [ADR-002](adr/002-correction-exemple-teletravail.md)) et `methodology.md` §4 a été corrigé en conséquence.
 
 ### Vérifications T02
 
@@ -24,6 +29,6 @@
 - **Qdrant** : serveur `v1.21.0` via `docker compose` ; `exact=true` renvoie les scores cosinus **1,0 et 0,6** identiques à l’oracle NumPy, filtre avant top-K, égalités sans couverture croisée.
 - **Limites du modèle** : entrée max 8192 tokens (`max_position_embeddings` 8194) ; le tokenizer ne tronque pas silencieusement (entrée longue conservée à 22 531 tokens) — le chunker devra refuser explicitement tout dépassement.
 - **Décision de chargeur** : `sentence-transformers` plutôt que FlagEmbedding pour le dense seul (même sortie CLS-normalisée, sans l’outillage `datasets`/`ir-datasets`/`peft`). Documenté dans ADR-001.
-- **Incohérence de cadrage à trancher avant annotation** : l’exemple RH de `methodology.md` §4 attribue à `RH-001` v1 la règle des deux jours, alors que `corpus-specification.md` §§3/5 la rattache à la v2 (`RH-002`). L’exemple et le protocole restent inchangés.
+- **Incohérence de cadrage tranchée** : l'exemple RH de `methodology.md` §4 pointait `RH-001` v1 pour la règle « deux jours », alors que `corpus-specification.md` §§3/5 la rattache à la v2 (`RH-002`). Résolu par [ADR-002](adr/002-correction-exemple-teletravail.md) (option A) : l'exemple pointe désormais `RH-002` v2.
 
-**Reprise (M1, après validation de M0) :** T05 modèles/schémas/hashes, T06 pilote de 6 documents, T07 questions pilotes, T08 validation des formats. Ne pas générer le corpus complet ni lancer de benchmark tant que M0 n’est pas validé et que le gel du protocole (partitions, ACL, profondeur candidate, égalités au rang K) n’est pas acté.
+**Reprise (M1) :** T05 modèles/schémas/hashes, T06 pilote de 6 documents, T07 questions pilotes, T08 validation des formats. Coder au registre de faits : `RH-001` v1 = 1 jour hebdomadaire (archivée) ; `RH-002` v2 = 2 jours après validation du responsable (depuis le 1er septembre 2026). Ne pas générer le corpus complet ni lancer de benchmark ; geler au fil de l'eau les conventions du protocole (partitions, ACL, profondeur candidate, égalités au rang K) à leur jalon respectif.

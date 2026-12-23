@@ -52,7 +52,7 @@ Exemple de structure JSON (illustratif, offsets à générer réellement) :
   "question": "Dans quelles conditions le télétravail est-il autorisé ?",
   "answerable": true,
   "expected_answer": "Deux jours par semaine après validation du responsable.",
-  "acceptable_evidence_sets": [[{"document_id": "RH-001", "version": "1", "start": 120, "end": 195}]]
+  "acceptable_evidence_sets": [[{"document_id": "RH-002", "version": "2", "start": 120, "end": 195}]]
 }
 ```
 
