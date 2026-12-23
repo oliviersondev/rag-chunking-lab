@@ -10,7 +10,7 @@ Avec Python 3.12 et uv (0.13.1 en CI) :
 ```bash
 uv sync --locked
 uv run --locked ruff check .
-uv run --locked ruff format --check src tests scripts
+uv run --locked ruff format --check src tests scripts experiments
 uv run --locked mypy
 uv run --locked pytest -m "not model"
 ```
@@ -20,3 +20,21 @@ Cette suite ne nécessite ni modèle ni service. Pour lancer le test d’install
 ```bash
 uv run --locked pytest tests/unit/test_package.py::test_installed_package_is_importable
 ```
+
+## Environnement de faisabilité
+
+La pile lourde (torch CPU, `sentence-transformers`, Docling, Qdrant) vit dans un
+projet uv distinct, `experiments/`, avec son propre lockfile. Les sondes M0 s’y
+lancent avec :
+
+```bash
+uv sync --project experiments --locked
+uv run --project experiments --locked python experiments/check_t03.py tokenize
+uv run --project experiments --locked python experiments/check_t03.py pdf
+uv run --project experiments --locked python experiments/check_t03.py embed
+docker compose up -d && uv run --project experiments --locked python experiments/check_t03.py qdrant
+docker compose down
+```
+
+Les poids de BGE-M3 (~2,3 Go) et les caches Docling/tokenizer sont stockés sous
+`.cache/` (ignorés par Git).

@@ -1,0 +1,24 @@
+[project]
+name = "rag-chunking-lab-experiments"
+version = "0.1.0"
+description = "Environnement isolé pour les sondes de faisabilité M0/M2 (torch CPU, BGE-M3, Docling, Qdrant)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "docling==2.159.1",
+    "numpy==2.5.5",
+    "qdrant-client==1.21.0",
+    "sentence-transformers>=4.0.0",
+    "torch>=2.2.2",
+    "torchvision>=0.17",
+    "transformers>=4.44.2",
+    "tokenizers==0.22.2",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -2,7 +2,7 @@
 
 Version : 0.1 — 23 décembre 2026
 
-Statut : socle M0 vérifié en local ; validation de la pile expérimentale en attente. Voir [le suivi](progress.md).
+Statut : M0 vérifié de bout en bout (pile expérimentale incluse). Voir [le suivi](progress.md).
 
 ## 1. Mission confiée à l'agent de développement
 
@@ -126,8 +126,8 @@ IDs de chunks : hash stable de la version de schéma, document/version, configur
 
 - [x] T01 Initialiser le dépôt, intégrer les quatre documents, créer AGENTS.md et progress.md.
 - [x] T02 Créer le package, uv.lock, commandes lint/typecheck/test et CI sans modèle lourd.
-- [ ] T03 Mesurer RAM, CPU, disque et vérifier compatibilité Python/Docling/BGE-M3/Qdrant ; fixer les révisions et licences. Tester quelques textes français, dimension des vecteurs, normalisation et tokenizer. Documenter les limites du modèle et la politique de cache. **Partiel :** matériel, tokenizer, HTML et Qdrant en mémoire vérifiés ; reste l’exécution du modèle, du pipeline Docling complet et du serveur Qdrant.
-- [ ] T04 Écrire ADR-001 (stack, matériel, backend d'embedding, choix de l'oracle). Évaluer le temps d'un petit lot avant tout benchmark. **Partiel :** [ADR-001](adr/001-stack-et-oracle-exact.md) rédigé et lot de tokenisation mesuré ; temps d’inférence restant à relever.
+- [x] T03 Mesurer RAM, CPU, disque et vérifier compatibilité Python/Docling/BGE-M3/Qdrant ; fixer les révisions et licences. Tester quelques textes français, dimension des vecteurs, normalisation et tokenizer. Documenter les limites du modèle et la politique de cache.
+- [x] T04 Écrire ADR-001 (stack, matériel, backend d'embedding, choix de l'oracle). Évaluer le temps d'un petit lot avant tout benchmark.
 
 **Sortie :** installation reproductible, tests minimaux verts, modèle et tokenizer compatibles ou blocage explicite. Pas de substitution silencieuse du modèle. Un changement impose une mise à jour du protocole avant mesure.
 
