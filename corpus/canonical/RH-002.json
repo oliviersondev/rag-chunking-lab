@@ -1,0 +1,97 @@
+{
+  "document_id": "RH-002",
+  "version": "2",
+  "text": "# Politique de télétravail\n\n## 1. Principe général\n\nLe télétravail est autorisé à raison de deux jours par semaine, après validation du responsable hiérarchique.\n\n## 2. Conditions d'éligibilité\n\nLe télétravail est ouvert aux collaborateurs disposant d'un poste compatible et d'une connexion stable.\n\n## 3. Exceptions\n\nLes collaborateurs en situation de handicap reconnue peuvent bénéficier de trois jours de télétravail par semaine, après avis de la médecine du travail.\n\n## 4. Date d'effet\n\nLa présente politique s'applique depuis le 1er septembre 2026.\n",
+  "blocks": [
+    {
+      "index": 0,
+      "kind": "paragraph",
+      "text": "# Politique de télétravail",
+      "start": 0,
+      "end": 26,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 1,
+      "kind": "paragraph",
+      "text": "## 1. Principe général",
+      "start": 28,
+      "end": 50,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 2,
+      "kind": "paragraph",
+      "text": "Le télétravail est autorisé à raison de deux jours par semaine, après validation du responsable hiérarchique.",
+      "start": 52,
+      "end": 161,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 3,
+      "kind": "paragraph",
+      "text": "## 2. Conditions d'éligibilité",
+      "start": 163,
+      "end": 193,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 4,
+      "kind": "paragraph",
+      "text": "Le télétravail est ouvert aux collaborateurs disposant d'un poste compatible et d'une connexion stable.",
+      "start": 195,
+      "end": 298,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 5,
+      "kind": "paragraph",
+      "text": "## 3. Exceptions",
+      "start": 300,
+      "end": 316,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 6,
+      "kind": "paragraph",
+      "text": "Les collaborateurs en situation de handicap reconnue peuvent bénéficier de trois jours de télétravail par semaine, après avis de la médecine du travail.",
+      "start": 318,
+      "end": 470,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 7,
+      "kind": "paragraph",
+      "text": "## 4. Date d'effet",
+      "start": 472,
+      "end": 490,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 8,
+      "kind": "paragraph",
+      "text": "La présente politique s'applique depuis le 1er septembre 2026.",
+      "start": 492,
+      "end": 554,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    }
+  ]
+}

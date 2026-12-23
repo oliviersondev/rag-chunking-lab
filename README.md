@@ -38,3 +38,19 @@ docker compose down
 
 Les poids de BGE-M3 (~2,3 Go) et les caches Docling/tokenizer sont stockés sous
 `.cache/` (ignorés par Git).
+
+## Corpus pilote (M1)
+
+Le pilote de six documents (un par famille) se génère et se valide dans
+l'environnement `experiments/` (qui fournit `python-docx`, `openpyxl` et
+`reportlab`) :
+
+```bash
+uv run --project experiments --locked python corpus/generation/generate.py
+uv run --project experiments --locked python corpus/generation/generate_questions.py
+uv run --project experiments --locked python corpus/generation/validate.py
+```
+
+Les artefacts versionnés sont `corpus/{raw,canonical,manifest.jsonl,facts.jsonl}`
+et `datasets/pilot.jsonl`. Le pilote est réservé au développement ; il ne
+constitue pas un benchmark représentatif.

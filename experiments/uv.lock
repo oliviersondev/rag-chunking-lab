@@ -1182,7 +1182,10 @@ source = { virtual = "." }
 dependencies = [
     { name = "docling" },
     { name = "numpy" },
+    { name = "openpyxl" },
+    { name = "python-docx" },
     { name = "qdrant-client" },
+    { name = "reportlab" },
     { name = "sentence-transformers" },
     { name = "tokenizers" },
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
@@ -1196,7 +1199,10 @@ dependencies = [
 requires-dist = [
     { name = "docling", specifier = "==2.159.1" },
     { name = "numpy", specifier = "==2.5.5" },
+    { name = "openpyxl", specifier = "==3.1.5" },
+    { name = "python-docx", specifier = "==1.2.0" },
     { name = "qdrant-client", specifier = "==1.21.0" },
+    { name = "reportlab", specifier = ">=4.0" },
     { name = "sentence-transformers", specifier = ">=4.0.0" },
     { name = "tokenizers", specifier = "==0.22.2" },
     { name = "torch", specifier = ">=2.2.2", index = "https://download.pytorch.org/whl/cpu" },
@@ -1261,6 +1267,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/81/96/43ed6a676696c1899fbcbac7d5b6953a76fee69142a27e31d3323623da66/regex-2026.12.19-cp312-cp312-win32.whl", hash = "sha256:1ccd9d437c13dab91f3b05e297e366d42f65e367fd101f9e66092e058247da2b", size = 274686, upload-time = "2026-12-19T01:27:23.472Z" },
     { url = "https://files.pythonhosted.org/packages/e4/fb/deaa8af3fee0571ea48060cfc0fffd9a081576ddc1f6acb06395fe768d43/regex-2026.12.19-cp312-cp312-win_amd64.whl", hash = "sha256:8c4933dc5f379102be00782062219e1a4529577facc34b232f621d7a1536813f", size = 285556, upload-time = "2026-12-19T01:27:24.614Z" },
     { url = "https://files.pythonhosted.org/packages/88/e9/e3ec0aaf486004d715670de9593178c7f28dc6ca8ca5dbd1d46fc323939e/regex-2026.12.19-cp312-cp312-win_arm64.whl", hash = "sha256:203d5ad40c841824cde849edd7568463bade57703af7511f44cef9ad1a4f8cce", size = 286261, upload-time = "2026-12-19T01:27:26.067Z" },
+]
+
+[[package]]
+name = "reportlab"
+version = "5.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "charset-normalizer" },
+    { name = "pillow" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9c/61/0144d3b836aeb225809b3ba98197f5f6c5e8a0241ea31fd8fc5c593ff0a3/reportlab-5.2.0.tar.gz", hash = "sha256:4bb927fdabbff6ec52d4cdf53a2668388c5a9261e509797782772c9cd25a1da2", size = 3791267, upload-time = "2026-12-22T12:24:48.456Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/41/aa/4816e6962bf88ec5c73185a5bd2b5185cfe76c1768c26ab2977e46950064/reportlab-5.2.0-py3-none-any.whl", hash = "sha256:f4a845887546f3df3fe67b5efc48742daa3bf5540a756921e1e3253f0cd70629", size = 2018195, upload-time = "2026-12-22T12:24:46.576Z" },
 ]
 
 [[package]]

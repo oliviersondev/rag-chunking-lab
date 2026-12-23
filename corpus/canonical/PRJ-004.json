@@ -1,0 +1,67 @@
+{
+  "document_id": "PRJ-004",
+  "version": "1",
+  "text": "# Export des tickets du projet Atlas\n\n[\n  {\"id\": \"ATL-101\", \"status\": \"open\", \"title\": \"Configurer l'environnement\", \"assignee\": \"Alice\"},\n  {\"id\": \"ATL-102\", \"status\": \"done\", \"title\": \"Rédiger le cadrage\", \"assignee\": \"Bob\"},\n  {\"id\": \"ATL-103\", \"status\": \"open\", \"title\": \"Préparer la démo\", \"assignee\": \"Alice\"}\n]\n",
+  "blocks": [
+    {
+      "index": 0,
+      "kind": "paragraph",
+      "text": "# Export des tickets du projet Atlas",
+      "start": 0,
+      "end": 36,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 1,
+      "kind": "paragraph",
+      "text": "[",
+      "start": 38,
+      "end": 39,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 2,
+      "kind": "paragraph",
+      "text": "  {\"id\": \"ATL-101\", \"status\": \"open\", \"title\": \"Configurer l'environnement\", \"assignee\": \"Alice\"},",
+      "start": 40,
+      "end": 138,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 3,
+      "kind": "paragraph",
+      "text": "  {\"id\": \"ATL-102\", \"status\": \"done\", \"title\": \"Rédiger le cadrage\", \"assignee\": \"Bob\"},",
+      "start": 139,
+      "end": 227,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 4,
+      "kind": "paragraph",
+      "text": "  {\"id\": \"ATL-103\", \"status\": \"open\", \"title\": \"Préparer la démo\", \"assignee\": \"Alice\"}",
+      "start": 228,
+      "end": 315,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 5,
+      "kind": "paragraph",
+      "text": "]",
+      "start": 316,
+      "end": 317,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    }
+  ]
+}

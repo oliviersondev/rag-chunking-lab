@@ -1,0 +1,7 @@
+# Export des tickets du projet Atlas
+
+[
+  {"id": "ATL-101", "status": "open", "title": "Configurer l'environnement", "assignee": "Alice"},
+  {"id": "ATL-102", "status": "done", "title": "Rédiger le cadrage", "assignee": "Bob"},
+  {"id": "ATL-103", "status": "open", "title": "Préparer la démo", "assignee": "Alice"}
+]

@@ -1,0 +1,77 @@
+{
+  "document_id": "SUP-002",
+  "version": "1",
+  "text": "# Procédure de réinitialisation de mot de passe\n\n## Cas nominal\n\n1. Se connecter au portail interne.\n2. Cliquer sur « Mot de passe oublié ».\n3. Suivre le lien reçu par courriel.\n\n## Cas particulier\n\nSi le compte est désactivé, la réinitialisation est impossible : escalader au support de niveau 2.\n",
+  "blocks": [
+    {
+      "index": 0,
+      "kind": "paragraph",
+      "text": "# Procédure de réinitialisation de mot de passe",
+      "start": 0,
+      "end": 47,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 1,
+      "kind": "paragraph",
+      "text": "## Cas nominal",
+      "start": 49,
+      "end": 63,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 2,
+      "kind": "paragraph",
+      "text": "1. Se connecter au portail interne.",
+      "start": 65,
+      "end": 100,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 3,
+      "kind": "paragraph",
+      "text": "2. Cliquer sur « Mot de passe oublié ».",
+      "start": 101,
+      "end": 140,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 4,
+      "kind": "paragraph",
+      "text": "3. Suivre le lien reçu par courriel.",
+      "start": 141,
+      "end": 177,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 5,
+      "kind": "paragraph",
+      "text": "## Cas particulier",
+      "start": 179,
+      "end": 197,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 6,
+      "kind": "paragraph",
+      "text": "Si le compte est désactivé, la réinitialisation est impossible : escalader au support de niveau 2.",
+      "start": 199,
+      "end": 297,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    }
+  ]
+}

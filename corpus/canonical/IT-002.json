@@ -1,0 +1,137 @@
+{
+  "document_id": "IT-002",
+  "version": "2",
+  "text": "# Installation du VPN\n\n## Prérequis\n\nInstaller le client OpenVPN avant toute manipulation.\n\n## Étapes\n\n1. Télécharger le fichier de configuration `novalys.ovpn`.\n2. Lancer la commande suivante :\n\n```bash\nopenvpn --config novalys.ovpn\n```\n\n3. Saisir ses identifiants Novalys.\n4. Vérifier la connexion avec `ping 10.0.0.1`.\n\n## Dépannage\n\nSi la connexion échoue, vérifier que le port 1194 est ouvert.\n",
+  "blocks": [
+    {
+      "index": 0,
+      "kind": "paragraph",
+      "text": "# Installation du VPN",
+      "start": 0,
+      "end": 21,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 1,
+      "kind": "paragraph",
+      "text": "## Prérequis",
+      "start": 23,
+      "end": 35,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 2,
+      "kind": "paragraph",
+      "text": "Installer le client OpenVPN avant toute manipulation.",
+      "start": 37,
+      "end": 90,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 3,
+      "kind": "paragraph",
+      "text": "## Étapes",
+      "start": 92,
+      "end": 101,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 4,
+      "kind": "paragraph",
+      "text": "1. Télécharger le fichier de configuration `novalys.ovpn`.",
+      "start": 103,
+      "end": 161,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 5,
+      "kind": "paragraph",
+      "text": "2. Lancer la commande suivante :",
+      "start": 162,
+      "end": 194,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 6,
+      "kind": "paragraph",
+      "text": "```bash",
+      "start": 196,
+      "end": 203,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 7,
+      "kind": "paragraph",
+      "text": "openvpn --config novalys.ovpn",
+      "start": 204,
+      "end": 233,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 8,
+      "kind": "paragraph",
+      "text": "```",
+      "start": 234,
+      "end": 237,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 9,
+      "kind": "paragraph",
+      "text": "3. Saisir ses identifiants Novalys.",
+      "start": 239,
+      "end": 274,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 10,
+      "kind": "paragraph",
+      "text": "4. Vérifier la connexion avec `ping 10.0.0.1`.",
+      "start": 275,
+      "end": 321,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 11,
+      "kind": "paragraph",
+      "text": "## Dépannage",
+      "start": 323,
+      "end": 335,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 12,
+      "kind": "paragraph",
+      "text": "Si la connexion échoue, vérifier que le port 1194 est ouvert.",
+      "start": 337,
+      "end": 398,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    }
+  ]
+}

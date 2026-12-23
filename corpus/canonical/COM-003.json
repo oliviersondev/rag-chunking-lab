@@ -1,0 +1,77 @@
+{
+  "document_id": "COM-003",
+  "version": "1",
+  "text": "# Grille tarifaire\n\n| Profil | Prestation | Tarif journalier |\n|---|---|---|\n| Junior | Développement | 550 EUR |\n| Confirmé | Développement | 750 EUR |\n| Senior | Conseil | 950 EUR |\n| Expert | Architecture | 1200 EUR |\n",
+  "blocks": [
+    {
+      "index": 0,
+      "kind": "paragraph",
+      "text": "# Grille tarifaire",
+      "start": 0,
+      "end": 18,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 1,
+      "kind": "paragraph",
+      "text": "| Profil | Prestation | Tarif journalier |",
+      "start": 20,
+      "end": 62,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 2,
+      "kind": "paragraph",
+      "text": "|---|---|---|",
+      "start": 63,
+      "end": 76,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 3,
+      "kind": "paragraph",
+      "text": "| Junior | Développement | 550 EUR |",
+      "start": 77,
+      "end": 113,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 4,
+      "kind": "paragraph",
+      "text": "| Confirmé | Développement | 750 EUR |",
+      "start": 114,
+      "end": 152,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 5,
+      "kind": "paragraph",
+      "text": "| Senior | Conseil | 950 EUR |",
+      "start": 153,
+      "end": 183,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 6,
+      "kind": "paragraph",
+      "text": "| Expert | Architecture | 1200 EUR |",
+      "start": 184,
+      "end": 220,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    }
+  ]
+}

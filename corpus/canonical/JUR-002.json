@@ -1,0 +1,77 @@
+{
+  "document_id": "JUR-002",
+  "version": "2",
+  "text": "# Conditions générales de vente\n\n## 7. Paiement\n\nLe paiement est dû à trente jours à compter de la date de facturation.\n\n## 7.3. Exception\n\nPour les prestations de conseil, le délai de paiement est ramené à quinze jours, conformément à la clause 9.2.\n\n## 9.2. Prestations de conseil\n\nLes prestations de conseil sont facturées à l'issue de chaque mission.\n",
+  "blocks": [
+    {
+      "index": 0,
+      "kind": "paragraph",
+      "text": "# Conditions générales de vente",
+      "start": 0,
+      "end": 31,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 1,
+      "kind": "paragraph",
+      "text": "## 7. Paiement",
+      "start": 33,
+      "end": 47,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 2,
+      "kind": "paragraph",
+      "text": "Le paiement est dû à trente jours à compter de la date de facturation.",
+      "start": 49,
+      "end": 119,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 3,
+      "kind": "paragraph",
+      "text": "## 7.3. Exception",
+      "start": 121,
+      "end": 138,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 4,
+      "kind": "paragraph",
+      "text": "Pour les prestations de conseil, le délai de paiement est ramené à quinze jours, conformément à la clause 9.2.",
+      "start": 140,
+      "end": 250,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 5,
+      "kind": "paragraph",
+      "text": "## 9.2. Prestations de conseil",
+      "start": 252,
+      "end": 282,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    },
+    {
+      "index": 6,
+      "kind": "paragraph",
+      "text": "Les prestations de conseil sont facturées à l'issue de chaque mission.",
+      "start": 284,
+      "end": 354,
+      "title_path": [],
+      "page": null,
+      "cell": null
+    }
+  ]
+}

@@ -32,3 +32,28 @@
 - **Incohérence de cadrage tranchée** : l'exemple RH de `methodology.md` §4 pointait `RH-001` v1 pour la règle « deux jours », alors que `corpus-specification.md` §§3/5 la rattache à la v2 (`RH-002`). Résolu par [ADR-002](adr/002-correction-exemple-teletravail.md) (option A) : l'exemple pointe désormais `RH-002` v2.
 
 **Reprise (M1) :** T05 modèles/schémas/hashes, T06 pilote de 6 documents, T07 questions pilotes, T08 validation des formats. Coder au registre de faits : `RH-001` v1 = 1 jour hebdomadaire (archivée) ; `RH-002` v2 = 2 jours après validation du responsable (depuis le 1er septembre 2026). Ne pas générer le corpus complet ni lancer de benchmark ; geler au fil de l'eau les conventions du protocole (partitions, ACL, profondeur candidate, égalités au rang K) à leur jalon respectif.
+
+## M1 — Corpus pilote et contrats
+
+- **T05 — Terminé.** Modèles de domaine Pydantic v2 (`src/rag_chunking_lab/domain/`) : manifeste, document canonique, spans, chunks, questions/preuves, hits/contexte, ACL/classifications. Hashes déterministes (UUID de chunk, config_id, SHA-256) et validations (isolation des partitions, cohérence ACL, bornes des preuves). 22 tests unitaires verts. Proposition : `feat: modèles de domaine, hashes et validations (T05)`.
+- **T06 — Terminé.** Pilote de 6 documents (un par famille), IDs de l'inventaire gelé : `RH-002` (DOCX, exception), `IT-002` (Markdown, code), `COM-003` (XLSX, tableau), `JUR-002` (PDF, renvoi), `PRJ-004` (JSON, distracteur), `SUP-002` (HTML, procédure). Formats natifs générés par `corpus/generation/generate.py` (dans l'environnement `experiments/`), canoniques NFC/LF, manifeste et registre de faits. Proposition : `feat: corpus pilote de six documents (T06)`.
+- **T07 — Terminé.** 19 questions pilotes (3 répondables par famille + 2 sans réponse), offsets calculés sur le canonique (jamais inventés), quelques cas ACL distincts (restricted_it/commercial/legal/project). `datasets/pilot.jsonl`. Proposition : `feat: questions pilotes annotées (T07)`.
+- **T08 — Terminé.** Validation automatique (`corpus/generation/validate.py`) : hashes, partitions, ACL, bornes des preuves, cohérence des faits. Fixtures minimales (`tests/fixtures/`) et tests d'intégration légers sur le pilote. PDF accentué revalidé : reportlab produit un PDF correctement extractible par Docling (accents et contenu complets). Proposition : `test: valider le corpus pilote (T08)`.
+
+### Décisions actées (M1)
+
+- **Pydantic v2** (`>=2.7,<3`) comme première dépendance runtime du package principal.
+- **IDs de l'inventaire réutilisés** pour le pilote (pas de namespace séparé), `split=pilot`.
+- **Les 6 formats** couverts (DOCX, Markdown, XLSX, PDF, JSON, HTML).
+- **`reportlab`** ajouté à `experiments/` pour générer un PDF Unicode correctement extractible (le PDF artisanal M0 n'encodait pas les accents).
+- **Schéma des preuves** : `acceptable_evidence_sets` est une liste d'ensembles, chaque ensemble une liste de preuves plates (aligné sur l'exemple de `methodology.md` §4), sans wrapper `AcceptableEvidenceSet`.
+- **JSON non parsé par Docling** : le document `PRJ-004` (JSON) nécessitera un adaptateur dédié en M2 (T09) ; constaté, pas bloquant pour M1.
+
+### Vérifications M1
+
+- `uv run --locked ruff check .`, `ruff format --check src tests scripts experiments`, `mypy` : succès.
+- `uv run --locked pytest -m "not model"` : 22 tests verts.
+- `uv run --project experiments --locked python corpus/generation/validate.py` : corpus pilote valide.
+- Extraction Docling vérifiée sur DOCX, XLSX, HTML, Markdown, PDF (accents et structure conservés) ; JSON non parsé nativement (adaptateur M2).
+
+**Reprise (M2) :** T09 adaptateurs Docling/parseurs et alignement, T10 couverture extractible, T11 C01, T12 BGE-M3 dense, T13 NumPy/Qdrant exact, T14 runner. Ne pas lancer P1 avant M3.
